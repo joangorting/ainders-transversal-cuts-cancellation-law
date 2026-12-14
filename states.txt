@@ -1,0 +1,4 @@
+verified 4097 counts against direct odd-part subset DP
+D2(0),D2(2),D2(490),D2(980) = 1 2 162830491509 17436033417267218
+D2(325000) bit length = 1049
+sha256 of sequence as 136-byte big endian integers 156bf0f24e949c852e8ab4de6a3cce63af3010aed9bc5823417a6e92a3879835

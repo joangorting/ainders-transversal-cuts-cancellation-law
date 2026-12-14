@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Approximation by sums across transversal cuts"
+message: "If you use this paper, Lean 4.34.1 formalization, or exact verification suite, please cite it as below."
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    affiliation: "Ainders Math Lab (ainders.dk)"
+  - name: "Ainders Math Lab (with Joan, Astra, Anton & Gemini)"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+keywords:
+  - tensor-networks
+  - entanglement-spectrum
+  - shifted-crossing
+  - numerical-cancellation
+  - sobolev-approximation
+  - lean4
+  - formal-verification

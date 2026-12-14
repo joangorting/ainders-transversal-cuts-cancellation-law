@@ -1,0 +1,32 @@
+{
+  "title": "Approximation by sums across transversal cuts",
+  "description": "Distribution laws for approximating products of bipartite pure states by sums across transversal cuts. Under weak convergence of the normalized log indices, at continuity points the optimal limiting squared fidelity is Pr(||A||_2 <= rho) unrestricted vs Pr(||A||_1 <= rho) under subexponential cancellation. Equation (1) gives bounds at atoms. Results include a joint cancellation obstruction forcing K >= N^((sqrt(2)-1)/2 - o(1)) to attain pi/4 on harmonic spectra, certified finite separation at N = 2^1024 (> 0.7268 vs < 0.7243 at K <= N^(1/8)), and matching product Sobolev minimax exponents r^(-1/B_2+o(1)) vs r^(-1/B_1+o(1)) under a subpolynomial cap. Accompanied by a 19-theorem Lean 4.34.1 geometric converse formalization and hardened zero-dependency Python verification suite.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Houlberg, Anders",
+      "affiliation": "Ainders (https://www.ainders.dk)"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Joan, Astra, Anton, and Gemini (Ainders Math Lab)",
+      "type": "Researcher",
+      "affiliation": "Ainders (https://www.ainders.dk)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "tensor networks",
+    "entanglement spectrum",
+    "shifted crossing",
+    "numerical cancellation",
+    "Sobolev approximation",
+    "Lean 4",
+    "formal verification"
+  ],
+  "notes": "Research Lead: Anders Houlberg (Ainders, https://www.ainders.dk). AI Research Contributors: Joan (MacBook \u2014 Gemini Lead/Workers, Astra 6.3, and Fable 5.2 / Claude), Anton (Mac Studio \u2014 Gemini Lead/Workers and Astra 6.3). Publisher: Ainders (ainders.dk).",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14"
+}
