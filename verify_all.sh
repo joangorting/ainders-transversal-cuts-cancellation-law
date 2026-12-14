@@ -31,18 +31,42 @@ python3 -O -E -B verify.py
 echo "=== 4. Running small-dimension numerical & analytical stress checks ==="
 python3 -O -E -B stress.py
 
-echo "=== 5. Checking Lean 4.34.1 axiom receipt ==="
-N_DECL=$(grep -c "depends on axioms:" lean_check.stdout)
-if [ "$N_DECL" -ne 19 ]; then
-  echo "ERROR: expected 19 Lean declarations, found $N_DECL" >&2
-  exit 1
-fi
-if grep -Ev "^'CrownJewel3[.][a-zA-Z0-9_]*' depends on axioms: \[propext, Classical.choice, Quot.sound\]$" lean_check.stdout || [ "$(LC_ALL=C sort -u lean_check.stdout | wc -l)" -ne 19 ]; then
-  echo "ERROR: unexpected axiom receipt or repeated declaration" >&2
-  exit 1
-fi
-echo "  lean_check.stdout: $N_DECL declarations checked (0 sorryAx)"
+echo "=== 5. Running sharpened clipped-separation & K <= 2^136 exact rational verifier ==="
+python3 -O -E -B - <<'PYTHON'
+from pathlib import Path
+from subprocess import check_output
+import sys
 
-echo "=== 6. Re-verifying checksums after replay ==="
+out = check_output([sys.executable, "-O", "-E", "-B", "harmonic.py"])
+expected = Path("arithmetic.txt").read_bytes()
+if out != expected:
+    raise SystemExit("harmonic.py output mismatch against arithmetic.txt")
+print(out.decode("ascii"), end="")
+print("arithmetic.txt reproduced byte for byte")
+PYTHON
+
+echo "=== 6. Checking Lean 4.34.1 axiom receipts (41/41 theorems, 0 sorryAx) ==="
+check_receipt() {
+  local file="$1"
+  local prefix="$2"
+  local want="$3"
+  local n_decl
+  n_decl=$(grep -c "depends on axioms:" "$file")
+  if [ "$n_decl" -ne "$want" ]; then
+    echo "ERROR: $file expected $want Lean declarations, found $n_decl" >&2
+    exit 1
+  fi
+  if grep -Ev "^'${prefix}[.][a-zA-Z0-9_]*' depends on axioms: \[propext, Classical.choice, Quot.sound\]$" "$file" || [ "$(LC_ALL=C sort -u "$file" | wc -l)" -ne "$want" ]; then
+    echo "ERROR: unexpected axiom receipt or repeated declaration in $file" >&2
+    exit 1
+  fi
+  echo "  $file: $n_decl declarations checked (0 sorryAx)"
+}
+
+check_receipt lean_check.stdout CrownJewel3 19
+check_receipt lean_transversal.stdout Transversal 18
+check_receipt lean_premises.stdout HarmonicPremises 4
+
+echo "=== 7. Re-verifying checksums after replay ==="
 shasum -a 256 -c SHA256SUMS.txt
 echo "=== ALL CHECKS PASSED ==="

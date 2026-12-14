@@ -1,7 +1,7 @@
 /-
   CrownJewel3.lean — Formal verification of the geometric converse core,
   exact unit-square area integral, critical cancellation threshold `b* = (√2 - 1)/2`,
-  finite-N certificate separation, and Sobolev minimax exponent gap for Crown Jewel 3:
+  two finite-N scalar inequalities, and two-wire Sobolev exponent comparisons for
   "Approximation by sums across transversal cuts (π/4 vs 1/2)".
 
   Toolchain: Lean 4 v4.34.1 + Mathlib v4.34.1 (isolated harness).
@@ -83,7 +83,7 @@ theorem pi_div_four_gt_half :
 noncomputable def sliceHeight (b x : ℝ) : ℝ :=
   min (Real.sqrt (1 - x ^ 2)) (1 + 2 * b - x)
 
-/-- Exact closed-form area formula (Eq. 9 of Crown Jewel 3 draft):
+/-- Exact closed-form area formula (Eq. 9 of the paper):
     `π/4 - [arccos((1 + 2b)/√2) - ((1 + 2b)/2) * √(2 - (1 + 2b)^2)]`. -/
 noncomputable def jointConverseArea (b : ℝ) : ℝ :=
   Real.pi / 4 -
@@ -181,8 +181,8 @@ theorem triangle_integral_eq_half :
   norm_num
 
 /--
-Main integral theorem (Eq. 9 of Crown Jewel 3):
-for EVERY `0 ≤ b ≤ b* = (√2 - 1)/2`, the exact 2D area of
+Main integral theorem (Eq. 9 of the paper):
+for EVERY `0 ≤ b ≤ b* = (√2 - 1)/2`, the integral of the vertical slice heights of
 `R(b) = {(x, y) ∈ [0, 1]^2 : x^2 + y^2 ≤ 1 ∧ x + y ≤ 1 + 2b}` equals
 `jointConverseArea b = π/4 - [arccos((1 + 2b)/√2) - ((1 + 2b)/2) √(2 - (1 + 2b)^2)]`.
 -/
@@ -407,7 +407,7 @@ theorem circular_cap_pos {θ : ℝ} (hθ0 : 0 < θ) :
 /--
 Strict cancellation obstruction below `b* = (√2 - 1)/2`:
 for EVERY `0 ≤ b < b*`, the joint converse area is STRICTLY less than `π / 4`
-(hence attaining `π / 4` requires `liminf log_N K ≥ (√2 - 1)/2`).
+(the paper combines this with its analytic converse to obtain the necessity for `K`).
 -/
 theorem jointConverseArea_lt_pi_div_four {b : ℝ} (hb0 : 0 ≤ b) (hblt : b < bStar) :
     jointConverseArea b < Real.pi / 4 := by

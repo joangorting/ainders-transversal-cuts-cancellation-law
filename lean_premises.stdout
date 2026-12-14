@@ -1,0 +1,4 @@
+'HarmonicPremises.harmonic_2pow1024_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicPremises.deficit_2pow1024_128_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicPremises.deficit_2pow1024_136_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicPremises.unconditional_finite_harmonic_2pow1024' depends on axioms: [propext, Classical.choice, Quot.sound]
